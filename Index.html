@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ColorLib</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-image::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-image::after {
+            content: url('Assets/image.jpg'); 
+            position: absolute;
+            font-size: 24px;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fff;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+            transform: translateY(-1px);
+        }
+
+        input::placeholder {
+            color: #a0aec0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 32px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            accent-color: #ff6b35;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            color: #4a5568;
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: #4299e1;
+            text-decoration: none;
+        }
+
+        .checkbox-group a:hover {
+            text-decoration: underline;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .header-image {
+                height: 100px;
+            }
+
+            input {
+                padding: 14px;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px 15px;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* Animation */
+        .container {
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form validation styles */
+        .form-group.error input {
+            border-color: #e53e3e;
+            background-color: #fed7d7;
+        }
+
+        .form-group.success input {
+            border-color: #38a169;
+            background-color: #c6f6d5;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-image">
+                <div class="profile-avatar">
+                    <svg class="avatar-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Profile circle background -->
+                        <circle cx="50" cy="50" r="50" fill="#f1f5f9"/>
+                        
+                        <!-- Profile head -->
+                        <circle cx="50" cy="35" r="15" fill="#64748b"/>
+                        
+                        <!-- Profile body -->
+                        <path d="M20 85 C20 65, 35 55, 50 55 C65 55, 80 65, 80 85 L80 100 L20 100 Z" fill="#64748b"/>
+                        
+                        <!-- Decorative elements -->
+                        <circle cx="30" cy="20" r="2" fill="#3b82f6" opacity="0.6"/>
+                        <circle cx="70" cy="25" r="1.5" fill="#10b981" opacity="0.7"/>
+                        <circle cx="75" cy="75" r="2.5" fill="#f59e0b" opacity="0.5"/>
+                        <circle cx="25" cy="75" r="1.8" fill="#ef4444" opacity="0.6"/>
+                        
+                        <!-- Abstract shapes -->
+                        <path d="M15 45 L25 35 L35 45 L25 55 Z" fill="#8b5cf6" opacity="0.4"/>
+                        <path d="M75 15 C75 15, 85 20, 85 30 C85 35, 80 35, 75 30 Z" fill="#ec4899" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+            <h1>Register</h1>
+            <p class="subtitle">
+                Create your ColorLib account and experience our award-winning<br>
+                powerful website development.
+            </p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="e.g. John" required>
+                    <div class="error-message">Please enter your first name</div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="e.g. Smith" required>
+                    <div class="error-message">Please enter your last name</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="e.g. john@your-domain.com" required>
+                <div class="error-message">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+00 0000 000 0000">
+                    <div class="error-message">Please enter a valid phone number</div>
+                </div>
+                <div class="form-group">
+                    <label for="website">Website</label>
+                    <input type="url" id="website" name="website" placeholder="e.g. https://google.com">
+                    <div class="error-message">Please enter a valid website URL</div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Your Password" required>
+                    <div class="error-message">Password must be at least 8 characters</div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Re-type Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Your Password" required>
+                    <div class="error-message">Passwords do not match</div>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                    Creating an account means you're okay with our 
+                    <a href="#" target="_blank">Terms and Conditions</a> and our 
+                    <a href="#" target="_blank">Privacy Policy</a>
+                </label>
+            </div>
+
+            <button type="submit" class="register-btn">Register</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const inputs = form.querySelectorAll('input');
+
+        // Real-time validation
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => validateField(input));
+            input.addEventListener('input', () => clearError(input));
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!validateField(input)) {
+                    isValid = false;
+                }
+            });
+
+            if (isValid) {
+                // Simulate form submission
+                const btn = form.querySelector('.register-btn');
+                btn.textContent = 'Creating Account...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Account created successfully!');
+                    btn.textContent = 'Register';
+                    btn.disabled = false;
+                    form.reset();
+                    clearAllErrors();
+                }, 2000);
+            }
+        });
+
+        function validateField(input) {
+            const formGroup = input.closest('.form-group');
+            let isValid = true;
+
+            // Remove previous validation classes
+            formGroup.classList.remove('error', 'success');
+
+            if (input.hasAttribute('required') && !input.value.trim()) {
+                showError(formGroup, `${input.labels[0].textContent} is required`);
+                return false;
+            }
+
+            switch (input.type) {
+                case 'email':
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (input.value && !emailRegex.test(input.value)) {
+                        showError(formGroup, 'Please enter a valid email address');
+                        isValid = false;
+                    }
+                    break;
+
+                case 'tel':
+                    if (input.value && input.value.length < 10) {
+                        showError(formGroup, 'Phone number should be at least 10 digits');
+                        isValid = false;
+                    }
+                    break;
+
+                case 'url':
+                    if (input.value && !input.value.match(/^https?:\/\/.+/)) {
+                        showError(formGroup, 'Please enter a valid URL (starting with http:// or https://)');
+                        isValid = false;
+                    }
+                    break;
+
+                case 'password':
+                    if (input.id === 'password' && input.value.length > 0 && input.value.length < 8) {
+                        showError(formGroup, 'Password must be at least 8 characters long');
+                        isValid = false;
+                    } else if (input.id === 'confirmPassword') {
+                        const password = document.getElementById('password').value;
+                        if (input.value && input.value !== password) {
+                            showError(formGroup, 'Passwords do not match');
+                            isValid = false;
+                        }
+                    }
+                    break;
+
+                case 'checkbox':
+                    if (input.id === 'terms' && !input.checked) {
+                        showError(formGroup, 'You must agree to the terms and conditions');
+                        isValid = false;
+                    }
+                    break;
+            }
+
+            if (isValid && input.value.trim()) {
+                formGroup.classList.add('success');
+            }
+
+            return isValid;
+        }
+
+        function showError(formGroup, message) {
+            formGroup.classList.add('error');
+            const errorDiv = formGroup.querySelector('.error-message');
+            if (errorDiv) {
+                errorDiv.textContent = message;
+            }
+        }
+
+        function clearError(input) {
+            const formGroup = input.closest('.form-group');
+            formGroup.classList.remove('error');
+        }
+
+        function clearAllErrors() {
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error', 'success');
+            });
+        }
+    </script>
+</body>
+</html>
